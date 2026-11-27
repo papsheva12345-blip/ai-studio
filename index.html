@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Studio | Юлия Шпак</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#F3E6C9;font:16px/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#454D6F,#1A2340 55%);min-height:100vh}
+main{max-width:520px;margin:auto;padding:26px 20px 40px}
+header{text-align:center;padding:22px 0 28px}
+.brand{letter-spacing:.22em;font-size:12px;color:#E8D2AB}
+h1{font-size:34px;line-height:1.12;margin:16px 0}
+h2{font-size:24px;line-height:1.2;margin:12px 0}
+p{margin:10px 0;color:#e0dfdf}
+section{padding:22px;border:1px solid #D8CBB066;border-radius:20px;margin-bottom:16px;background:#1A2340bb}
+small{color:#E8D2AB;letter-spacing:.12em}
+a.cta{display:block;text-align:center;text-decoration:none;color:#1A2340;background:linear-gradient(135deg,#F5E9CB,#CAB58A);padding:14px;border-radius:12px;font-weight:700;margin-top:18px}
+summary{cursor:pointer;color:#E8D2AB;font-weight:600;padding:8px 0}
+ul{padding-left:20px}
+li{margin:6px 0}
+footer{text-align:center;font-size:12px;color:#D8CBB0;padding:12px}
+.symbol{width:48px;height:48px;border:1px solid #E8D2AB;border-radius:14px;display:grid;place-items:center;font-size:25px;color:#E8D2AB;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">AI STUDIO · ЮЛИЯ ШПАК</div>
+<h1>Создавайте контент с нейросетями</h1>
+<p>Практическое обучение и инструменты для вашего блога и бизнеса.</p>
+</header>
+<section>
+<div class="symbol">✧</div>
+<small>01 / ОБУЧЕНИЕ</small>
+<h2>Нейросети в SYNTX</h2>
+<p>Научитесь самостоятельно создавать фотографии, видео и рекламные креативы с помощью AI.</p>
+<details>
+<summary>Что вы освоите</summary>
+<ul>
+<li>Работу с ChatGPT и создание промптов</li>
+<li>Генерацию фотографий и видео</li>
+<li>Создание контента для социальных сетей</li>
+<li>Практическое применение нейросетей в бизнесе</li>
+</ul>
+<p>Обучение проходит в Telegram.</p>
+</details>
+<a class="cta" href="https://t.me/Yulchik_Shpak">Узнать подробнее об обучении</a>
+</section>
+<section>
+<div class="symbol">▷</div>
+<small>02 / АВТОМАТИЗАЦИЯ</small>
+<h2>AI-бот «Монтажник»</h2>
+<p>Записывайте разговорные видео, а монтаж доверяйте боту. Первый монтаж бесплатно.</p>
+<details>
+<summary>Возможности бота</summary>
+<ul>
+<li>Удаление пауз, оговорок и неудачных дублей</li>
+<li>Субтитры, эффекты и визуальные вставки</li>
+<li>Музыка и обложки для Reels</li>
+<li>Загрузка видео до 500 МБ через приложение</li>
+<li>Сохранение настроек монтажа</li>
+</ul>
+<p>Без обязательной подписки.</p>
+</details>
+<a class="cta" href="https://t.me/Montaghai_bot">Попробовать «Монтажник»</a>
+</section>
+<footer>Юлия Шпак · AI-креатор и разработчик</footer>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){
+tg.ready();
+tg.expand();
+try{
+tg.setHeaderColor('#1A2340');
+tg.setBackgroundColor('#1A2340');
+}catch(e){}
+if(tg.initData){
+document.querySelectorAll('a.cta').forEach(a=>a.addEventListener('click',e=>{
+e.preventDefault();
+tg.openTelegramLink(a.href);
+}));
+}
+}
+</script>
+</body>
+</html>
