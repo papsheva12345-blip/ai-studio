@@ -41,6 +41,12 @@ footer{text-align:center;font-size:12px;color:#D8CBB0;padding:12px}
 .symbol{width:48px;height:48px;border:1px solid #E8D2AB;border-radius:14px;display:grid;place-items:center;font-size:25px;color:#E8D2AB;margin-bottom:12px}
 .demo-video{display:block;width:100%;max-height:420px;aspect-ratio:9/16;object-fit:contain;background:#10182c;border:1px solid #D8CBB066;border-radius:14px;margin:12px 0 18px}
 .demo-label{font-size:15px;color:#E8D2AB;font-weight:600;margin-top:16px}
+.course-gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.course-gallery::-webkit-scrollbar{display:none}
+.course-gallery img{flex:0 0 100%;width:100%;height:340px;object-fit:contain;background:#10182c;border-radius:14px;scroll-snap-align:start}
+.gallery-nav{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px;color:#E8D2AB}
+.gallery-nav button{background:#1A2340;color:#E8D2AB;border:1px solid #D8CBB066;border-radius:10px;width:44px;height:40px;font-size:25px;cursor:pointer}
+.course-video{border-top:1px solid #D8CBB033}
 </style>
 </head>
 <body>
@@ -55,6 +61,18 @@ footer{text-align:center;font-size:12px;color:#D8CBB0;padding:12px}
 <small>01 / ОБУЧЕНИЕ</small>
 <h2>Нейросети в SYNTX</h2>
 <p>Научитесь самостоятельно создавать фотографии, видео и рекламные креативы с помощью AI.</p>
+<p class="demo-label">Примеры нейрофотографий</p>
+<div class="course-gallery" id="course-gallery" tabindex="0" aria-label="Галерея нейрофотографий"><img src="photo-01.png" alt="Нейрофотография 1" loading="lazy" decoding="async">
+<img src="photo-02.png" alt="Нейрофотография 2" loading="lazy" decoding="async">
+<img src="photo-03.jpg" alt="Нейрофотография 3" loading="lazy" decoding="async">
+<img src="photo-04.jpg" alt="Нейрофотография 4" loading="lazy" decoding="async">
+<img src="photo-05.png" alt="Нейрофотография 5" loading="lazy" decoding="async">
+<img src="photo-06.png" alt="Нейрофотография 6" loading="lazy" decoding="async"></div>
+<div class="gallery-nav"><button type="button" id="gallery-prev" aria-label="Предыдущее фото">‹</button><span id="gallery-count" aria-live="polite">1 / 6</span><button type="button" id="gallery-next" aria-label="Следующее фото">›</button></div>
+<p class="demo-label">Примеры AI-видео</p>
+<details class="course-video"><summary>Смотреть видео 1</summary><video class="demo-video" controls playsinline preload="none" aria-label="AI-видео 1"><source src="video-01.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video></details>
+<details class="course-video"><summary>Смотреть видео 2</summary><video class="demo-video" controls playsinline preload="none" aria-label="AI-видео 2"><source src="video-02.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video></details>
+<details class="course-video"><summary>Смотреть видео 3</summary><video class="demo-video" controls playsinline preload="none" aria-label="AI-видео 3"><source src="video-03.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video></details>
 <details>
 <summary>Что вы освоите</summary>
 <ul>
@@ -90,6 +108,14 @@ footer{text-align:center;font-size:12px;color:#D8CBB0;padding:12px}
 <footer>Юлия Шпак · AI-креатор и разработчик</footer>
 </main>
 <script>
+const gallery=document.getElementById('course-gallery');
+const slides=Array.from(gallery.children);
+const current=()=>slides.reduce((best,el,i)=>Math.abs(el.getBoundingClientRect().left-gallery.getBoundingClientRect().left)<Math.abs(slides[best].getBoundingClientRect().left-gallery.getBoundingClientRect().left)?i:best,0);
+const move=(delta)=>{const i=Math.max(0,Math.min(slides.length-1,current()+delta));gallery.scrollTo({left:gallery.scrollLeft+slides[i].getBoundingClientRect().left-gallery.getBoundingClientRect().left,behavior:'smooth'});};
+document.getElementById('gallery-prev').addEventListener('click',()=>move(-1));
+document.getElementById('gallery-next').addEventListener('click',()=>move(1));
+gallery.addEventListener('scroll',()=>{document.getElementById('gallery-count').textContent=(current()+1)+' / '+slides.length;},{passive:true});
+document.querySelectorAll('.course-video').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)d.querySelector('video').pause();}));
 const tg=window.Telegram?.WebApp;
 if(tg){
 tg.ready();
