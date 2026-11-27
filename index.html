@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Studio | Юлия Шпак</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
+<style>.portrait{
+  display:block;
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  object-position:center 25%;
+  border-radius:24px;
+  border:1px solid #D8CBB0;
+  margin:0 auto 24px;
+  box-shadow:0 12px 35px #00000030;
+}
 *{box-sizing:border-box}
 body{margin:0;color:#F3E6C9;font:16px/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#454D6F,#1A2340 55%);min-height:100vh}
 main{max-width:520px;margin:auto;padding:26px 20px 40px}
@@ -26,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#D8CBB0;padding:12px}
 </head>
 <body>
 <main>
-<header>
+<header><img src="portrait.png" alt="Юлия Шпак" class="portrait">
 <div class="brand">AI STUDIO · ЮЛИЯ ШПАК</div>
 <h1>Создавайте контент с нейросетями</h1>
 <p>Практическое обучение и инструменты для вашего блога и бизнеса.</p>
